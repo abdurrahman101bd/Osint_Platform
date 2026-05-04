@@ -2,15 +2,6 @@
 
 # OSINT Platform
 
-
-<img src="https://komarev.com/ghpvc/?username=abdurrahman101bd" alt="Profile Views">
-<img src="https://custom-icon-badges.herokuapp.com/badge/Repo-blue.svg?logo=repo" alt="Repository Badge">
-<img src="https://custom-icon-badges.herokuapp.com/badge/Star-yellow.svg?logo=star" alt="Stars Badge">
-<img src="https://custom-icon-badges.herokuapp.com/badge/Issue-red.svg?logo=issue" alt="Issue Badge">
-<img src="https://custom-icon-badges.herokuapp.com/badge/Fork-orange.svg?logo=fork" alt="Fork Badge">
-<img src="https://custom-icon-badges.herokuapp.com/badge/Commit-green.svg?logo=commit" alt="Commit Badge">
-<img src="https://custom-icon-badges.herokuapp.com/badge/Pull Request-purple.svg?logo=pr" alt="Pull Badge"></p>
-
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 ![GitHub last commit](https://img.shields.io/github/last-commit/abdurrahman101bd/Osint_Platform)
 ![GitHub issues](https://img.shields.io/github/issues-raw/abdurrahman101bd/Osint_Platform)
