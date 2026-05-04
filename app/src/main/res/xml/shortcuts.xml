@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <shortcut
+        android:shortcutId="new_entry"
+        android:enabled="true"
+        android:icon="@drawable/ic_pencil"
+        android:shortcutShortLabel="@string/shortcut_new_entry"
+        android:shortcutLongLabel="@string/shortcut_new_entry_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.ar.osint"
+            android:targetClass="com.ar.osint.LoginActivity">
+            <extra android:name="shortcut_target" android:value="new_entry" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="records"
+        android:enabled="true"
+        android:icon="@drawable/ic_documents"
+        android:shortcutShortLabel="@string/shortcut_records"
+        android:shortcutLongLabel="@string/shortcut_records_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.ar.osint"
+            android:targetClass="com.ar.osint.LoginActivity">
+            <extra android:name="shortcut_target" android:value="records" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="quick_upload"
+        android:enabled="true"
+        android:icon="@drawable/ic_upload"
+        android:shortcutShortLabel="@string/shortcut_upload"
+        android:shortcutLongLabel="@string/shortcut_upload_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.ar.osint"
+            android:targetClass="com.ar.osint.QuickUploadActivity" />
+    </shortcut>
+
+</shortcuts>
