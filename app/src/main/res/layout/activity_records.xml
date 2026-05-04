@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dark_bg">
+
+    <LinearLayout
+        android:id="@+id/mainContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- HEADER -->
+        <LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:background="@color/dark_card"
+			android:orientation="vertical">
+
+			<View
+				android:layout_width="match_parent"
+				android:layout_height="24dp" />
+
+			<RelativeLayout
+				android:layout_width="match_parent"
+				android:layout_height="56dp"
+				android:paddingLeft="16dp"
+				android:paddingRight="16dp">
+
+				<LinearLayout
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_centerVertical="true"
+					android:orientation="horizontal"
+					android:gravity="center_vertical">
+					<ImageView 
+						android:layout_width="26dp" 
+						android:layout_height="26dp"
+						android:src="@mipmap/ic_launcher" 
+						android:scaleType="fitCenter" />
+					<TextView 
+						android:layout_width="wrap_content" 
+						android:layout_height="wrap_content"
+						android:layout_marginStart="8dp" 
+						android:text="OSINT"
+						android:textColor="@color/dark_text" 
+						android:textSize="15sp"
+						android:textStyle="bold" 
+						android:fontFamily="monospace" />
+				</LinearLayout>
+
+				<TextView
+					android:layout_width="wrap_content" 
+					android:layout_height="wrap_content"
+					android:layout_centerInParent="true"
+					android:text="RECORDS"
+					android:textColor="@color/dark_muted" 
+					android:textSize="11sp" 
+					android:textStyle="bold" 
+					android:letterSpacing="0.2" />
+
+				<LinearLayout
+					android:id="@+id/hamburgerBtn"
+					android:layout_width="40dp" 
+					android:layout_height="40dp"
+					android:layout_alignParentRight="true" 
+					android:layout_centerVertical="true"
+					android:orientation="vertical" 
+					android:gravity="center">
+					<View android:layout_width="20dp" android:layout_height="2dp" android:background="@color/dark_text" android:layout_marginBottom="5dp"/>
+					<View android:layout_width="20dp" android:layout_height="2dp" android:background="@color/dark_text" android:layout_marginBottom="5dp"/>
+					<View android:layout_width="20dp" android:layout_height="2dp" android:background="@color/dark_text"/>
+				</LinearLayout>
+			</RelativeLayout>
+		</LinearLayout>
+		
+
+        <!-- SEARCH BAR -->
+        <RelativeLayout
+			android:layout_width="match_parent" 
+			android:layout_height="wrap_content"
+			android:paddingLeft="12dp" 
+			android:paddingRight="12dp"
+			android:paddingTop="10dp" 
+			android:paddingBottom="0dp">
+
+			<EditText 
+				android:id="@+id/searchInput"
+				android:layout_width="match_parent" 
+				android:layout_height="44dp"
+				android:background="@drawable/bg_input"
+				android:hint="Search by name, username, NID..."
+				android:textColorHint="@color/dark_dim"
+				android:textColor="@color/dark_text" 
+				android:textSize="14sp"
+				android:drawableLeft="@drawable/ic_search" 
+				android:drawableTint="@color/dark_muted"
+				android:drawablePadding="8dp"
+				android:paddingLeft="12dp" 
+				android:paddingRight="14dp"
+				android:inputType="text" 
+				android:imeOptions="actionSearch" />
+
+		</RelativeLayout>
+
+        <!-- SORT + COUNT ROW -->
+        <RelativeLayout 
+			android:layout_width="match_parent" 
+			android:layout_height="wrap_content"
+			android:paddingLeft="12dp" 
+			android:paddingRight="12dp" 
+			android:paddingBottom="6dp"
+			android:layout_marginTop="-4dp">
+
+			<LinearLayout 
+				android:layout_width="wrap_content" 
+				android:layout_height="wrap_content"
+				android:layout_alignParentLeft="true" 
+				android:layout_centerVertical="true"
+				android:orientation="horizontal" 
+				android:gravity="center_vertical">
+
+				<!-- Filter Lines Icon -->
+				<ImageView
+					android:layout_width="18dp"
+					android:layout_height="18dp"
+					android:src="@drawable/ic_filter_lines"
+					android:layout_marginRight="4dp"
+					android:tint="@color/dark_muted" />
+
+				<Spinner 
+					android:id="@+id/sortSpinner"
+					android:layout_width="wrap_content" 
+					android:layout_height="32dp"
+					android:background="@android:color/transparent" 
+					android:textColor="@color/dark_muted"/>
+
+				<!-- Angle Down Icon after Spinner -->
+				<ImageView
+					android:layout_width="16dp"
+					android:layout_height="16dp"
+					android:src="@drawable/ic_angle_down"
+					android:tint="@color/dark_muted" />
+			</LinearLayout>
+
+			<TextView 
+				android:id="@+id/recordCount"
+				android:layout_width="wrap_content" 
+				android:layout_height="wrap_content"
+				android:layout_alignParentRight="true" 
+				android:layout_centerVertical="true"
+				android:text="0 entries" 
+				android:textColor="@color/dark_dim"
+				android:textSize="11sp" 
+				android:fontFamily="monospace" />
+		</RelativeLayout>
+
+        <!-- FILTER ROW 1: Type -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingBottom="6dp">
+
+            <TextView android:id="@+id/filterAll"
+                android:layout_width="0dp" android:layout_height="34dp"
+                android:layout_weight="1" android:layout_marginRight="4dp"
+                android:text="All" android:textColor="@color/dark_bg"
+                android:textSize="12sp" android:textStyle="bold" android:gravity="center"
+                android:background="@drawable/bg_btn_primary" />
+
+            <TextView android:id="@+id/filterTarget"
+                android:layout_width="0dp" android:layout_height="34dp"
+                android:layout_weight="1" android:layout_marginRight="4dp"
+                android:text="Target" android:textColor="@color/danger"
+                android:textSize="12sp" android:gravity="center"
+                android:background="@drawable/bg_filter_danger" />
+
+            <TextView android:id="@+id/filterNormal"
+                android:layout_width="0dp" android:layout_height="34dp"
+                android:layout_weight="1" android:layout_marginRight="4dp"
+                android:text="Normal" android:textColor="@color/success"
+                android:textSize="12sp" android:gravity="center"
+                android:background="@drawable/bg_filter_success" />
+
+        </LinearLayout>
+
+        <!-- FILTER ROW 2: Risk -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingBottom="8dp">
+
+            <TextView android:id="@+id/riskFilterAll"
+                android:layout_width="0dp" android:layout_height="30dp"
+                android:layout_weight="1" android:layout_marginRight="4dp"
+                android:text="All" android:textColor="@color/dark_bg"
+                android:textSize="11sp" android:textStyle="bold" android:gravity="center"
+                android:background="@drawable/bg_btn_primary" />
+			
+			<TextView
+				android:id="@+id/riskFilterUnknown"
+				android:layout_width="0dp" android:layout_height="30dp"
+				android:layout_weight="1" android:layout_marginRight="4dp"
+				android:text="⚫ Unknown" android:textColor="@color/dark_muted"			
+				android:textSize="11sp" android:gravity="center"
+				android:background="@drawable/bg_card" />
+
+            <TextView android:id="@+id/riskFilterLow"
+                android:layout_width="0dp" android:layout_height="30dp"
+                android:layout_weight="1" android:layout_marginRight="4dp"
+                android:text="🟢 Low" android:textColor="@color/success"
+                android:textSize="11sp" android:gravity="center"
+                android:background="@drawable/bg_filter_success" />
+
+            <TextView android:id="@+id/riskFilterMed"
+                android:layout_width="0dp" android:layout_height="30dp"
+                android:layout_weight="1" android:layout_marginRight="4dp"
+                android:text="🟡 Med" android:textColor="@color/warning"
+                android:textSize="11sp" android:gravity="center"
+                android:background="@drawable/bg_filter_warning" />
+
+            <TextView android:id="@+id/riskFilterHigh"
+                android:layout_width="0dp" android:layout_height="30dp"
+                android:layout_weight="1"
+                android:text="🔴 High" android:textColor="@color/danger"
+                android:textSize="11sp" android:gravity="center"
+                android:background="@drawable/bg_filter_danger" />
+        </LinearLayout>
+
+        <!-- RECORDS LIST -->
+        <ScrollView 
+			android:layout_width="match_parent" 
+			android:layout_height="0dp"
+			android:layout_weight="1"
+			android:paddingLeft="12dp" 
+			android:paddingRight="12dp">
+
+			<LinearLayout 
+				android:id="@+id/recordsContainer"
+				android:layout_width="match_parent" 
+				android:layout_height="wrap_content"
+				android:orientation="vertical">
+
+				<LinearLayout 
+					android:id="@+id/emptyState"
+					android:layout_width="match_parent" 
+					android:layout_height="220dp"
+					android:orientation="vertical" 
+					android:gravity="center"
+					android:background="@drawable/bg_card" 
+					android:layout_marginTop="8dp">
+
+					<ImageView 
+						android:layout_width="56dp" 
+						android:layout_height="56dp"
+						android:src="@drawable/ic_empty" 
+						android:tint="@color/dark_muted" />
+
+					<TextView 
+						android:layout_width="wrap_content" 
+						android:layout_height="wrap_content"
+						android:text="No records found" 
+						android:textColor="@color/dark_text"
+						android:textSize="16sp" 
+						android:textStyle="bold"
+						android:layout_marginTop="12dp" />
+
+					<TextView 
+						android:layout_width="wrap_content" 
+						android:layout_height="wrap_content"
+						android:text="Try a different search or filter"
+						android:textColor="@color/dark_muted" 
+						android:textSize="13sp"
+						android:layout_marginTop="6dp" />
+				</LinearLayout>
+
+			</LinearLayout>
+		</ScrollView>
+
+        <!-- BOTTOM BUTTONS -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+            android:orientation="horizontal"
+            android:background="@color/dark_surface"
+            android:paddingLeft="12dp" android:paddingRight="12dp"
+            android:paddingTop="8dp" android:paddingBottom="8dp"
+			android:layout_marginBottom="24dp">
+            <Button android:id="@+id/btnNewEntry"
+                android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:layout_marginRight="6dp"
+                android:text="＋  New Entry"
+                android:textColor="@color/dark_bg" android:textSize="13sp"
+                android:textStyle="bold" android:background="@drawable/bg_btn_primary" />
+            <Button android:id="@+id/btnGoDrafts"
+                android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="  Drafts"
+                android:textColor="@color/primary" android:textSize="13sp"
+                android:background="@drawable/bg_btn_outline" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <View android:id="@+id/sidebarOverlay"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#99000000" android:visibility="gone" />
+    <include layout="@layout/sidebar" android:id="@+id/sidebarPanel"
+        android:layout_width="260dp" android:layout_height="match_parent" />
+
+</FrameLayout>

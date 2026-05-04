@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/dark_bg">
+
+    <!-- HEADER -->
+    <LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="@color/dark_card"
+		android:orientation="vertical"
+		xmlns:android="http://schemas.android.com/apk/res/android"
+		xmlns:app="http://schemas.android.com/apk/res-auto"> <View android:layout_width="match_parent" android:layout_height="24dp" />
+
+		<RelativeLayout
+			android:layout_width="match_parent"
+			android:layout_height="56dp"
+			android:paddingLeft="8dp"
+			android:paddingRight="8dp">
+
+			<LinearLayout 
+				android:id="@+id/btnBack"
+				android:layout_width="44dp" 
+				android:layout_height="44dp"
+				android:layout_centerVertical="true" 
+				android:gravity="center"
+				android:background="?android:attr/selectableItemBackgroundBorderless"
+				android:clickable="true"
+				android:focusable="true">
+
+				<ImageView
+					android:layout_width="24dp"
+					android:layout_height="24dp"
+					android:src="@drawable/ic_back"
+					android:tint="@color/primary"
+					android:scaleType="fitCenter" />
+			</LinearLayout>		
+
+			<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+				android:layout_centerInParent="true"
+				android:text="ENTRY DETAIL" android:textColor="@color/dark_muted"
+				android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.2" />
+
+			<LinearLayout 
+				android:layout_width="wrap_content" 
+				android:layout_height="wrap_content"
+				android:layout_alignParentRight="true" 
+				android:layout_centerVertical="true"
+				android:orientation="horizontal" 
+				android:gravity="center_vertical">
+
+				<TextView 
+					android:id="@+id/btnFavourite"
+					android:layout_width="wrap_content" 
+					android:layout_height="wrap_content"
+					android:text="☆" 
+					android:textColor="@color/dark_muted"
+					android:textSize="25sp"
+					android:layout_marginBottom="4dp"
+					android:layout_marginRight="20dp" /> 
+
+				<TextView 
+					android:id="@+id/btnEdit"
+					android:layout_width="wrap_content" 
+					android:layout_height="wrap_content"
+					android:text="Edit" 
+					android:textColor="@color/primary" 
+					android:textSize="14sp"
+					android:gravity="center"
+					android:paddingRight="4dp"
+					android:drawableStart="@drawable/ic_edit_note"
+					android:drawablePadding="2dp"
+					android:drawableTint="@color/primary" 
+					android:clickable="true"
+					android:focusable="true" />
+			</LinearLayout>
+		</RelativeLayout>
+	</LinearLayout>
+	
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:padding="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+			<!-- ===== SECTION 1: IDENTITY ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+
+                <!-- Avatar + Name + badges row-->
+				<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:orientation="horizontal" android:gravity="center_vertical"
+					android:layout_marginBottom="14dp">
+
+					<ImageView android:id="@+id/detailAvatar"
+						android:layout_width="80dp" android:layout_height="80dp"
+						android:src="@drawable/ic_avatar"
+						android:scaleType="centerCrop"
+						android:padding="2dp"
+						android:background="@drawable/bg_splash_logo" 
+						android:layout_marginRight="16dp" />
+
+					<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+						android:layout_weight="1" android:orientation="vertical">
+						<TextView android:id="@+id/detailName"
+							android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:text="—" android:textColor="@color/dark_text"
+							android:textSize="20sp" android:textStyle="bold" />
+						<TextView android:id="@+id/detailUsername"
+							android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:text="—" android:textColor="@color/dark_muted"
+							android:textSize="13sp" android:layout_marginTop="2dp" />
+						<LinearLayout android:id="@+id/badgeStack"
+							android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:orientation="horizontal" android:layout_marginTop="8dp">
+							<TextView android:id="@+id/detailTypeBadge"
+								android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="NORMAL" android:textColor="@color/success"
+								android:textSize="11sp" android:textStyle="bold"
+								android:paddingLeft="10dp" android:paddingRight="10dp"
+								android:paddingTop="4dp" android:paddingBottom="4dp"
+								android:background="@drawable/bg_filter_success" />
+							<TextView android:id="@+id/detailRiskBadge"
+								android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="" android:textSize="10sp" android:textStyle="bold"
+								android:paddingLeft="8dp" android:paddingRight="8dp"
+								android:paddingTop="3dp" android:paddingBottom="3dp"
+								android:layout_marginLeft="6dp" android:visibility="gone" />
+						</LinearLayout>
+					</LinearLayout>
+				</LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="@color/dark_border" android:layout_marginBottom="12dp" />
+
+                <LinearLayout android:id="@+id/identityRows"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 2: PERSONAL & PHYSICAL ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="2 · Personal &amp; Physical" android:textColor="@color/dark_text"
+                    android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                <LinearLayout android:id="@+id/personalRows"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 3: CONTACT ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="3 · Contact Information" android:textColor="@color/dark_text"
+                    android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                <LinearLayout android:id="@+id/contactRows"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 4: ADDRESS & LOCATION ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="4 · Address &amp; Location" android:textColor="@color/dark_text"
+                    android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                <LinearLayout android:id="@+id/addressRows"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 5: FAMILY ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="5 · Family &amp; Relationships" android:textColor="@color/dark_text"
+                    android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                <LinearLayout android:id="@+id/familyRows"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 6: EDUCATION ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="6 · Education" android:textColor="@color/dark_text"
+                    android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                <LinearLayout android:id="@+id/educationRows"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 7: EMPLOYMENT & BUSINESS ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="7 · Employment &amp; Business" android:textColor="@color/dark_text"
+                    android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                <LinearLayout android:id="@+id/employmentRows"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 8: FINANCIAL ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="8 · Financial Information" android:textColor="@color/dark_text"
+                    android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                <LinearLayout android:id="@+id/financialRows"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 9: LEGAL & CRIMINAL ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="9 · Legal &amp; Criminal" android:textColor="@color/dark_text"
+                    android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                <LinearLayout android:id="@+id/legalRows"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 10: DIGITAL FOOTPRINT ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="10 · Digital Footprint" android:textColor="@color/dark_text"
+                    android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                <LinearLayout android:id="@+id/digitalRows"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 11: ASSETS & PROPERTY ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="11 · Assets &amp; Property" android:textColor="@color/dark_text"
+                    android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                <LinearLayout android:id="@+id/assetsRows"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 12: TECHNICAL & DEVICE ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="12 · Technical &amp; Device" android:textColor="@color/dark_text"
+                    android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                <LinearLayout android:id="@+id/technicalRows"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 13: INTELLIGENCE & ANALYSIS ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="13 · Intelligence &amp; Analysis" android:textColor="@color/dark_text"
+                    android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                <LinearLayout android:id="@+id/intelRows"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 14: ATTACHED FILES ===== -->
+			<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+				android:orientation="vertical" android:background="@drawable/bg_card"
+				android:padding="16dp" android:layout_marginBottom="10dp"
+				android:id="@+id/filesCard" android:visibility="gone">
+
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+					android:text="14 · Attached Files" android:textColor="@color/dark_text"
+					android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+
+				<HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:scrollbars="none">
+					<LinearLayout android:id="@+id/filesSection"
+						android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:orientation="horizontal" />
+				</HorizontalScrollView>
+
+			</LinearLayout>
+
+			<!-- ENTRY INFO -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+                <LinearLayout android:id="@+id/metaRows"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:orientation="horizontal"
+				android:gravity="center_vertical"
+				android:layout_marginBottom="24dp">
+
+				<!-- Exit Button -->
+				<Button
+					android:id="@+id/btnExit"
+					android:layout_width="0dp"
+					android:layout_height="52dp"
+					android:layout_weight="1"
+					android:text="Exit"
+					android:textColor="@color/primary"
+					android:textSize="14sp"
+					android:background="@drawable/bg_btn_outline"
+					android:layout_marginEnd="8dp" />
+
+				<!-- Delete Button -->
+				<Button
+					android:id="@+id/btnDelete"
+					android:layout_width="wrap_content"
+					android:layout_height="48dp"
+					android:text="Delete"
+					android:textColor="@color/danger"
+					android:textSize="13sp"
+					android:gravity="center"
+					android:paddingLeft="16dp"
+					android:paddingRight="16dp"
+					android:drawableStart="@drawable/ic_trash"
+					android:drawableLeft="@drawable/ic_trash"
+					android:drawablePadding="8dp"
+					android:background="@drawable/bg_filter_danger" />
+
+			</LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

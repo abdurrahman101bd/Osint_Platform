@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/dark_card"
+    android:padding="16dp">
+
+    <ImageView
+        android:id="@+id/previewImage"
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:scaleType="fitCenter"
+        android:background="@color/dark_bg"
+        android:layout_marginBottom="16dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="8dp">
+
+        <Button
+            android:id="@+id/btnClosePreview"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="Close"
+            android:textColor="@color/primary"
+            android:textSize="14sp"
+            android:background="@drawable/bg_btn_outline"
+            android:layout_marginEnd="8dp" />
+
+        <Button
+			android:id="@+id/btnDeletePreview"
+			android:layout_width="wrap_content"
+			android:layout_height="48dp"
+			android:text="Delete  "
+			android:textColor="@color/danger"
+			android:textSize="13sp"
+			android:gravity="center"
+			android:paddingLeft="16dp"
+			android:paddingRight="16dp"
+			android:drawableStart="@drawable/ic_trash"
+			android:drawableLeft="@drawable/ic_trash"
+			android:drawablePadding="8dp"
+			android:background="@drawable/bg_filter_danger" />
+
+    </LinearLayout>
+
+</LinearLayout>

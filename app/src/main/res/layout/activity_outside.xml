@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dark_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- ══ HEADER ══ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/dark_card"
+            android:orientation="vertical">
+            <View android:layout_width="match_parent" android:layout_height="24dp" />
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp">
+
+                <LinearLayout
+                    android:id="@+id/btnBack"
+                    android:layout_width="40dp" android:layout_height="40dp"
+                    android:layout_alignParentLeft="true" android:layout_centerVertical="true"
+                    android:gravity="center">
+                    <ImageView
+						android:layout_width="24dp"
+						android:layout_height="24dp"
+						android:src="@drawable/ic_back"
+						android:tint="@color/primary" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:text="OUTSIDE GALLERY"
+                    android:textColor="@color/dark_muted" android:textSize="11sp"
+                    android:textStyle="bold" android:letterSpacing="0.2" />
+
+                <TextView android:id="@+id/totalCount"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true" android:layout_centerVertical="true"
+                    android:text="0 files" android:textColor="@color/dark_dim"
+                    android:textSize="10sp" android:fontFamily="monospace" />
+
+            </RelativeLayout>
+        </LinearLayout>
+
+        <!-- ══ FILTER TABS ══ -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="12dp" android:paddingRight="12dp"
+            android:paddingTop="10dp" android:paddingBottom="8dp"
+            android:scrollbars="none">
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/filterAll"
+                    android:layout_width="wrap_content" android:layout_height="34dp"
+                    android:text="All" android:textColor="@color/dark_bg"
+                    android:textSize="12sp" android:textStyle="bold" android:gravity="center"
+                    android:paddingLeft="16dp" android:paddingRight="16dp"
+                    android:layout_marginRight="8dp"
+                    android:background="@drawable/bg_btn_primary" />
+
+                <TextView android:id="@+id/filterPhotos"
+                    android:layout_width="wrap_content" android:layout_height="34dp"
+                    android:text="Photos" android:textColor="@color/primary"
+                    android:textSize="12sp" android:gravity="center"
+                    android:paddingLeft="12dp" android:paddingRight="12dp"
+                    android:layout_marginRight="8dp"
+                    android:background="@drawable/bg_btn_outline" />
+
+                <TextView android:id="@+id/filterVideos"
+                    android:layout_width="wrap_content" android:layout_height="34dp"
+                    android:text="Videos" android:textColor="@color/primary"
+                    android:textSize="12sp" android:gravity="center"
+                    android:paddingLeft="12dp" android:paddingRight="12dp"
+                    android:layout_marginRight="8dp"
+                    android:background="@drawable/bg_btn_outline" />
+
+                <TextView android:id="@+id/filterAudio"
+                    android:layout_width="wrap_content" android:layout_height="34dp"
+                    android:text="Audio" android:textColor="@color/primary"
+                    android:textSize="12sp" android:gravity="center"
+                    android:paddingLeft="12dp" android:paddingRight="12dp"
+                    android:layout_marginRight="8dp"
+                    android:background="@drawable/bg_btn_outline" />
+
+                <TextView android:id="@+id/filterPdf"
+                    android:layout_width="wrap_content" android:layout_height="34dp"
+                    android:text="PDF" android:textColor="@color/primary"
+                    android:textSize="12sp" android:gravity="center"
+                    android:paddingLeft="12dp" android:paddingRight="12dp"
+                    android:layout_marginRight="8dp"
+                    android:background="@drawable/bg_btn_outline" />
+
+                <TextView android:id="@+id/filterDocs"
+                    android:layout_width="wrap_content" android:layout_height="34dp"
+                    android:text="Docs" android:textColor="@color/primary"
+                    android:textSize="12sp" android:gravity="center"
+                    android:paddingLeft="12dp" android:paddingRight="12dp"
+                    android:layout_marginRight="8dp"
+                    android:background="@drawable/bg_btn_outline" />
+
+                <TextView android:id="@+id/filterSpreadsheet"
+                    android:layout_width="wrap_content" android:layout_height="34dp"
+                    android:text="Sheets" android:textColor="@color/primary"
+                    android:textSize="12sp" android:gravity="center"
+                    android:paddingLeft="12dp" android:paddingRight="12dp"
+                    android:layout_marginRight="8dp"
+                    android:background="@drawable/bg_btn_outline" />
+
+                <TextView android:id="@+id/filterText"
+                    android:layout_width="wrap_content" android:layout_height="34dp"
+                    android:text="Text" android:textColor="@color/primary"
+                    android:textSize="12sp" android:gravity="center"
+                    android:paddingLeft="12dp" android:paddingRight="12dp"
+                    android:layout_marginRight="8dp"
+                    android:background="@drawable/bg_btn_outline" />
+
+                <TextView android:id="@+id/filterCode"
+                    android:layout_width="wrap_content" android:layout_height="34dp"
+                    android:text="Code" android:textColor="@color/primary"
+                    android:textSize="12sp" android:gravity="center"
+                    android:paddingLeft="12dp" android:paddingRight="12dp"
+                    android:layout_marginRight="8dp"
+                    android:background="@drawable/bg_btn_outline" />
+
+                <TextView android:id="@+id/filterArchive"
+                    android:layout_width="wrap_content" android:layout_height="34dp"
+                    android:text="Archive" android:textColor="@color/primary"
+                    android:textSize="12sp" android:gravity="center"
+                    android:paddingLeft="12dp" android:paddingRight="12dp"
+                    android:layout_marginRight="8dp"
+                    android:background="@drawable/bg_btn_outline" />
+
+                <TextView android:id="@+id/filterApk"
+                    android:layout_width="wrap_content" android:layout_height="34dp"
+                    android:text="APK" android:textColor="@color/primary"
+                    android:textSize="12sp" android:gravity="center"
+                    android:paddingLeft="12dp" android:paddingRight="12dp"
+                    android:background="@drawable/bg_btn_outline" />
+
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- ══ SCROLL CONTENT ══ -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:paddingLeft="12dp" android:paddingRight="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- ── Row 1: Photos + Videos + Audio ── -->
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="4dp" android:layout_marginBottom="8dp">
+
+                    <LinearLayout android:id="@+id/cardPhotos"
+                        android:layout_width="0dp" android:layout_height="100dp"
+                        android:layout_weight="1" android:layout_marginRight="4dp"
+                        android:orientation="vertical" android:gravity="center"
+                        android:background="@drawable/bg_card" android:padding="10dp">
+                        <ImageView android:layout_width="26dp" android:layout_height="26dp"
+                            android:src="@drawable/ic_image" android:tint="@color/primary"
+                            android:layout_marginBottom="5dp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Photos" android:textColor="@color/dark_text"
+                            android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/countPhotos"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="0 files" android:textColor="@color/dark_muted"
+                            android:textSize="9sp" android:layout_marginTop="2dp" />
+                        <FrameLayout android:layout_width="match_parent" android:layout_height="3dp"
+                            android:background="@color/dark_border2" android:layout_marginTop="5dp">
+                            <View android:id="@+id/barPhotos"
+                                android:layout_width="0dp" android:layout_height="match_parent"
+                                android:background="@color/primary" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <LinearLayout android:id="@+id/cardVideos"
+                        android:layout_width="0dp" android:layout_height="100dp"
+                        android:layout_weight="1" android:layout_marginRight="4dp"
+                        android:orientation="vertical" android:gravity="center"
+                        android:background="@drawable/bg_card" android:padding="10dp">
+                        <ImageView android:layout_width="26dp" android:layout_height="26dp"
+                            android:src="@drawable/ic_video" android:tint="#a78bfa"
+                            android:layout_marginBottom="5dp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Videos" android:textColor="@color/dark_text"
+                            android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/countVideos"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="0 files" android:textColor="@color/dark_muted"
+                            android:textSize="9sp" android:layout_marginTop="2dp" />
+                        <FrameLayout android:layout_width="match_parent" android:layout_height="3dp"
+                            android:background="@color/dark_border2" android:layout_marginTop="5dp">
+                            <View android:id="@+id/barVideos"
+                                android:layout_width="0dp" android:layout_height="match_parent"
+                                android:background="#a78bfa" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <LinearLayout android:id="@+id/cardAudio"
+                        android:layout_width="0dp" android:layout_height="100dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical" android:gravity="center"
+                        android:background="@drawable/bg_card" android:padding="10dp">
+                        <ImageView android:layout_width="26dp" android:layout_height="26dp"
+                            android:src="@drawable/ic_music" android:tint="@color/success"
+                            android:layout_marginBottom="5dp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Audio" android:textColor="@color/dark_text"
+                            android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/countAudio"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="0 files" android:textColor="@color/dark_muted"
+                            android:textSize="9sp" android:layout_marginTop="2dp" />
+                        <FrameLayout android:layout_width="match_parent" android:layout_height="3dp"
+                            android:background="@color/dark_border2" android:layout_marginTop="5dp">
+                            <View android:id="@+id/barAudio"
+                                android:layout_width="0dp" android:layout_height="match_parent"
+                                android:background="@color/success" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- ── Row 2: PDF + Docs + Sheets ── -->
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="8dp">
+
+                    <LinearLayout android:id="@+id/cardPdf"
+                        android:layout_width="0dp" android:layout_height="100dp"
+                        android:layout_weight="1" android:layout_marginRight="4dp"
+                        android:orientation="vertical" android:gravity="center"
+                        android:background="@drawable/bg_card" android:padding="10dp">
+                        <ImageView android:layout_width="26dp" android:layout_height="26dp"
+                            android:src="@drawable/ic_pdf" android:tint="#ef4444"
+                            android:layout_marginBottom="5dp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="PDF" android:textColor="@color/dark_text"
+                            android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/countPdf"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="0 files" android:textColor="@color/dark_muted"
+                            android:textSize="9sp" android:layout_marginTop="2dp" />
+                        <FrameLayout android:layout_width="match_parent" android:layout_height="3dp"
+                            android:background="@color/dark_border2" android:layout_marginTop="5dp">
+                            <View android:id="@+id/barPdf"
+                                android:layout_width="0dp" android:layout_height="match_parent"
+                                android:background="#ef4444" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <LinearLayout android:id="@+id/cardDocs"
+                        android:layout_width="0dp" android:layout_height="100dp"
+                        android:layout_weight="1" android:layout_marginRight="4dp"
+                        android:orientation="vertical" android:gravity="center"
+                        android:background="@drawable/bg_card" android:padding="10dp">
+                        <ImageView android:layout_width="26dp" android:layout_height="26dp"
+                            android:src="@drawable/ic_file_word" android:tint="#60a5fa"
+                            android:layout_marginBottom="5dp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Docs" android:textColor="@color/dark_text"
+                            android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/countDocs"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="0 files" android:textColor="@color/dark_muted"
+                            android:textSize="9sp" android:layout_marginTop="2dp" />
+                        <FrameLayout android:layout_width="match_parent" android:layout_height="3dp"
+                            android:background="@color/dark_border2" android:layout_marginTop="5dp">
+                            <View android:id="@+id/barDocs"
+                                android:layout_width="0dp" android:layout_height="match_parent"
+                                android:background="#60a5fa" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <LinearLayout android:id="@+id/cardSpreadsheet"
+                        android:layout_width="0dp" android:layout_height="100dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical" android:gravity="center"
+                        android:background="@drawable/bg_card" android:padding="10dp">
+                        <ImageView android:layout_width="26dp" android:layout_height="26dp"
+                            android:src="@drawable/ic_spreadsheet" android:tint="#0f9d58"
+                            android:layout_marginBottom="5dp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Sheets" android:textColor="@color/dark_text"
+                            android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/countSpreadsheet"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="0 files" android:textColor="@color/dark_muted"
+                            android:textSize="9sp" android:layout_marginTop="2dp" />
+                        <FrameLayout android:layout_width="match_parent" android:layout_height="3dp"
+                            android:background="@color/dark_border2" android:layout_marginTop="5dp">
+                            <View android:id="@+id/barSpreadsheet"
+                                android:layout_width="0dp" android:layout_height="match_parent"
+                                android:background="#0f9d58" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- ── Row 3: Text + Code + Archive + APK ── -->
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="14dp">
+
+                    <LinearLayout android:id="@+id/cardText"
+                        android:layout_width="0dp" android:layout_height="100dp"
+                        android:layout_weight="1" android:layout_marginRight="4dp"
+                        android:orientation="vertical" android:gravity="center"
+                        android:background="@drawable/bg_card" android:padding="10dp">
+                        <ImageView android:layout_width="26dp" android:layout_height="26dp"
+                            android:src="@drawable/ic_file_text" android:tint="#8b949e"
+                            android:layout_marginBottom="5dp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Text" android:textColor="@color/dark_text"
+                            android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/countText"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="0 files" android:textColor="@color/dark_muted"
+                            android:textSize="9sp" android:layout_marginTop="2dp" />
+                        <FrameLayout android:layout_width="match_parent" android:layout_height="3dp"
+                            android:background="@color/dark_border2" android:layout_marginTop="5dp">
+                            <View android:id="@+id/barText"
+                                android:layout_width="0dp" android:layout_height="match_parent"
+                                android:background="#8b949e" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <LinearLayout android:id="@+id/cardCode"
+                        android:layout_width="0dp" android:layout_height="100dp"
+                        android:layout_weight="1" android:layout_marginRight="4dp"
+                        android:orientation="vertical" android:gravity="center"
+                        android:background="@drawable/bg_card" android:padding="10dp">
+                        <ImageView android:layout_width="26dp" android:layout_height="26dp"
+                            android:src="@drawable/ic_code" android:tint="#569cd6"
+                            android:layout_marginBottom="5dp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Code" android:textColor="@color/dark_text"
+                            android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/countCode"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="0 files" android:textColor="@color/dark_muted"
+                            android:textSize="9sp" android:layout_marginTop="2dp" />
+                        <FrameLayout android:layout_width="match_parent" android:layout_height="3dp"
+                            android:background="@color/dark_border2" android:layout_marginTop="5dp">
+                            <View android:id="@+id/barCode"
+                                android:layout_width="0dp" android:layout_height="match_parent"
+                                android:background="#569cd6" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <LinearLayout android:id="@+id/cardArchive"
+                        android:layout_width="0dp" android:layout_height="100dp"
+                        android:layout_weight="1" android:layout_marginRight="4dp"
+                        android:orientation="vertical" android:gravity="center"
+                        android:background="@drawable/bg_card" android:padding="10dp">
+                        <ImageView android:layout_width="26dp" android:layout_height="26dp"
+                            android:src="@drawable/ic_archive" android:tint="@color/warning"
+                            android:layout_marginBottom="5dp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Archive" android:textColor="@color/dark_text"
+                            android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/countArchive"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="0 files" android:textColor="@color/dark_muted"
+                            android:textSize="9sp" android:layout_marginTop="2dp" />
+                        <FrameLayout android:layout_width="match_parent" android:layout_height="3dp"
+                            android:background="@color/dark_border2" android:layout_marginTop="5dp">
+                            <View android:id="@+id/barArchive"
+                                android:layout_width="0dp" android:layout_height="match_parent"
+                                android:background="@color/warning" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <LinearLayout android:id="@+id/cardApk"
+                        android:layout_width="0dp" android:layout_height="100dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical" android:gravity="center"
+                        android:background="@drawable/bg_card" android:padding="10dp">
+                        <ImageView android:layout_width="26dp" android:layout_height="26dp"
+                            android:src="@drawable/ic_android" android:tint="#10b981"
+                            android:layout_marginBottom="5dp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="APK" android:textColor="@color/dark_text"
+                            android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/countApk"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="0 files" android:textColor="@color/dark_muted"
+                            android:textSize="9sp" android:layout_marginTop="2dp" />
+                        <FrameLayout android:layout_width="match_parent" android:layout_height="3dp"
+                            android:background="@color/dark_border2" android:layout_marginTop="5dp">
+                            <View android:id="@+id/barApk"
+                                android:layout_width="0dp" android:layout_height="match_parent"
+                                android:background="#10b981" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- ── Files Header ── -->
+                <RelativeLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp">
+                    <TextView
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:text="Files" android:textColor="@color/dark_text"
+                        android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/filesCount"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_alignParentRight="true" android:layout_centerVertical="true"
+                        android:text="0 files" android:textColor="@color/dark_dim"
+                        android:textSize="10sp" android:fontFamily="monospace" />
+                </RelativeLayout>
+
+                <!-- ── Files Container ── -->
+                <LinearLayout
+                    android:id="@+id/filesContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/emptyState"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:gravity="center"
+                        android:background="@drawable/bg_card" android:padding="30dp">
+                        <ImageView android:layout_width="36dp" android:layout_height="36dp"
+                            android:src="@drawable/ic_empty" android:tint="@color/dark_muted"
+                            android:layout_marginBottom="8dp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="No files uploaded" android:textColor="@color/dark_text"
+                            android:textSize="13sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Use the button below to upload files"
+                            android:textColor="@color/dark_muted" android:textSize="11sp"
+                            android:layout_marginTop="4dp" android:gravity="center" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ══ UPLOAD BUTTON ══ -->
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:background="@color/dark_surface"
+            android:paddingLeft="12dp" android:paddingRight="12dp"
+            android:paddingTop="8dp" android:paddingBottom="8dp"
+			android:layout_marginBottom="24dp">
+            <Button android:id="@+id/btnUpload"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:text="Upload Files"
+                android:textColor="@color/dark_bg" android:textSize="13sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_btn_primary" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

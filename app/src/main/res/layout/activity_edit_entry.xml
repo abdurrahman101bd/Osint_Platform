@@ -1,0 +1,1205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/dark_bg">
+
+    <!-- HEADER -->
+    <LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="@color/dark_card"
+		android:orientation="vertical">
+		<View android:layout_width="match_parent" android:layout_height="24dp" />
+		<RelativeLayout
+			android:layout_width="match_parent" android:layout_height="56dp"
+			android:paddingLeft="8dp" android:paddingRight="8dp">
+			<LinearLayout 
+				android:id="@+id/btnBack"
+				android:layout_width="44dp" 
+				android:layout_height="44dp"
+				android:layout_centerVertical="true" 
+				android:gravity="center"
+				android:background="?android:attr/selectableItemBackgroundBorderless"
+				android:clickable="true"
+				android:focusable="true">
+
+				<ImageView
+					android:layout_width="24dp"
+					android:layout_height="24dp"
+					android:src="@drawable/ic_back"
+					android:tint="@color/primary"
+					android:scaleType="fitCenter" />
+			</LinearLayout>
+			
+			<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+				android:layout_centerInParent="true" android:text="EDIT ENTRY"
+				android:textColor="@color/dark_muted" android:textSize="11sp"
+				android:textStyle="bold" android:letterSpacing="0.2" />
+			<ImageView android:id="@+id/btnSaveUpdate"
+				android:layout_width="48dp" android:layout_height="48dp"
+				android:layout_alignParentRight="true" android:layout_centerVertical="true"
+				android:src="@drawable/ic_eye" android:tint="@color/primary"
+				android:scaleType="center" android:padding="12dp" android:clickable="true" />
+		</RelativeLayout>
+	</LinearLayout>
+	
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:padding="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+			<!-- ===== SECTION 1: IDENTITY ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:layout_marginBottom="14dp">
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:layout_centerVertical="true" android:text="Identity"
+						android:textColor="@color/dark_text" android:textSize="15sp" android:textStyle="bold" />
+					<TextView android:layout_width="26dp" android:layout_height="26dp"
+						android:layout_alignParentRight="true" android:layout_centerVertical="true"
+						android:text="1" android:textColor="@color/primary" android:textSize="12sp"
+						android:gravity="center" android:background="@drawable/bg_section_badge" />
+				</RelativeLayout>
+				
+				<LinearLayout
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:orientation="vertical"
+					android:gravity="center_horizontal"
+					android:layout_marginBottom="16dp">
+
+					<!-- Avatar image -->
+					<FrameLayout
+						android:layout_width="100dp"
+						android:layout_height="100dp">
+						<ImageView
+							android:id="@+id/avatarImage"
+							android:layout_width="100dp"
+							android:layout_height="100dp"
+							android:src="@drawable/ic_avatar"
+							android:padding="2dp"
+							android:scaleType="centerCrop"
+							android:background="@drawable/bg_splash_logo" />
+					</FrameLayout>
+
+					<!-- Profile Photo Text -->
+					<TextView
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="Profile Photo"
+						android:textColor="@color/dark_muted"
+						android:textSize="11sp"
+						android:layout_marginTop="8dp"
+						android:layout_marginBottom="2dp" />
+
+					<!-- Tap photo to preview Text -->
+					<TextView
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="Tap photo to preview"
+						android:textColor="@color/dark_dim"
+						android:textSize="10sp"
+						android:layout_marginBottom="12dp" />
+
+					<!-- Camera + Gallery buttons -->
+					<LinearLayout
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:orientation="horizontal">
+
+						<LinearLayout
+							android:id="@+id/btnAvatarCamera"
+							android:layout_width="100dp"
+							android:layout_height="40dp"
+							android:layout_marginRight="8dp"
+							android:background="@drawable/bg_btn_outline"
+							android:gravity="center"
+							android:orientation="horizontal">
+							<ImageView
+								android:layout_width="16dp"
+								android:layout_height="16dp"
+								android:src="@drawable/ic_camera"
+								android:tint="@color/primary"
+								android:layout_marginRight="4dp" />
+							<TextView
+								android:layout_width="wrap_content"
+								android:layout_height="wrap_content"
+								android:text="Camera"
+								android:textColor="@color/primary"
+								android:textSize="12sp" />
+						</LinearLayout>
+
+						<LinearLayout
+							android:id="@+id/btnAvatarGallery"
+							android:layout_width="100dp"
+							android:layout_height="40dp"
+							android:background="@drawable/bg_btn_outline"
+							android:gravity="center"
+							android:orientation="horizontal">
+							<ImageView
+								android:layout_width="16dp"
+								android:layout_height="16dp"
+								android:src="@drawable/ic_image"
+								android:tint="@color/primary"
+								android:layout_marginRight="4dp" />
+							<TextView
+								android:layout_width="wrap_content"
+								android:layout_height="wrap_content"
+								android:text="Gallery"
+								android:textColor="@color/primary"
+								android:textSize="12sp" />
+						</LinearLayout>
+
+					</LinearLayout>
+
+				</LinearLayout>
+
+                <!-- Type + Gender -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginRight="6dp">
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:orientation="horizontal" android:layout_marginBottom="4dp">
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Target Type " android:textColor="@color/dark_muted" android:textSize="11sp" />
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="*" android:textColor="@color/primary" android:textSize="11sp" />
+						</LinearLayout>
+                        <Spinner android:id="@+id/spinnerTargetType"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_spinner" android:paddingLeft="10dp" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginLeft="6dp">
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:orientation="horizontal" android:layout_marginBottom="4dp">
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Gender " android:textColor="@color/dark_muted" android:textSize="11sp" />
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="*" android:textColor="@color/primary" android:textSize="11sp" />
+						</LinearLayout>
+                        <Spinner android:id="@+id/spinnerGender"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_spinner" android:paddingLeft="10dp" />
+                    </LinearLayout>
+					<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+						android:layout_weight="1" android:orientation="vertical" android:layout_marginLeft="6dp">
+						<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:orientation="horizontal" android:layout_marginBottom="4dp">
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Risk Level " android:textColor="@color/dark_muted" android:textSize="11sp" />
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="*" android:textColor="@color/primary" android:textSize="11sp" />
+						</LinearLayout>
+						<Spinner android:id="@+id/spinnerRisk"
+							android:layout_width="match_parent" android:layout_height="48dp"
+							android:background="@drawable/bg_spinner" android:paddingLeft="10dp"
+							android:layout_marginBottom="10dp" />				
+					</LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+					android:orientation="horizontal" android:layout_marginBottom="4dp">
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:text="Full Name " android:textColor="@color/dark_muted" android:textSize="11sp" />
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:text="*" android:textColor="@color/primary" android:textSize="11sp" />
+				</LinearLayout>
+                <EditText android:id="@+id/inputFullName"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+					android:hint="Enter full name" android:textColorHint="@color/dark_dim" 
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp"
+                    android:inputType="textPersonName" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Username / Alias" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputUsername"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp"
+                    android:hint="Primary username" android:textColorHint="@color/dark_dim" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Known Aliases / Nicknames" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputAliases"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp"
+                    android:hint="Other known names" android:textColorHint="@color/dark_dim" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Profile ID / Case ID" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputProfileId"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp"
+                    android:hint="Unique profile reference ID" android:textColorHint="@color/dark_dim" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 2: PERSONAL & PHYSICAL ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:layout_marginBottom="14dp">
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:layout_centerVertical="true" android:text="Personal &amp; Physical"
+						android:textColor="@color/dark_text" android:textSize="15sp" android:textStyle="bold" />
+					<TextView android:layout_width="26dp" android:layout_height="26dp"
+						android:layout_alignParentRight="true" android:layout_centerVertical="true"
+						android:text="2" android:textColor="@color/primary" android:textSize="12sp"
+						android:gravity="center" android:background="@drawable/bg_section_badge" />
+				</RelativeLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="NID / Passport Number" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputNid"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+					android:hint="National ID or Passport" android:textColorHint="@color/dark_dim"			
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp" />
+
+                <!-- DOB + Age row -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="2" android:orientation="vertical" android:layout_marginRight="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Date of Birth" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputDob"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                            android:paddingLeft="12dp" android:hint="DD/MM/YYYY" android:textColorHint="@color/dark_dim"
+                            android:focusable="false" android:focusableInTouchMode="false" android:clickable="true" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginLeft="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Age" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputAge"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+							android:hint="Years" android:textColorHint="@color/dark_dim"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                            android:paddingLeft="12dp" android:inputType="number" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Blood + Nationality row -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginRight="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Blood Group" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <Spinner android:id="@+id/spinnerBloodGroup"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_spinner" android:paddingLeft="10dp" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginLeft="6dp">
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:orientation="horizontal" android:layout_marginBottom="4dp">
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Nationality" android:textColor="@color/dark_muted" android:textSize="11sp" />						
+						</LinearLayout>
+                        <EditText android:id="@+id/inputNationality"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                            android:paddingLeft="12dp" android:hint="Country" android:textColorHint="@color/dark_dim" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Known Languages" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputLanguages"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp"
+                    android:hint="English, Bengali, Hindi..." android:textColorHint="@color/dark_dim" />
+
+                <!-- Height + Weight + Hair + Eye + Skin -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginRight="4dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Height (cm)" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputHeight"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+							android:textColorHint="@color/dark_dim" android:hint="cm"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="13sp"
+                            android:paddingLeft="10dp" android:inputType="numberDecimal" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginLeft="4dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Weight (kg)" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputWeight"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+							android:textColorHint="@color/dark_dim" android:hint="kg"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="13sp"
+                            android:paddingLeft="10dp" android:inputType="numberDecimal" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginRight="4dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Hair" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputHair"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="13sp"
+                            android:paddingLeft="10dp" android:hint="Black..." android:textColorHint="@color/dark_dim" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginLeft="4dp" android:layout_marginRight="4dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Eye" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputEye"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="13sp"
+                            android:paddingLeft="10dp" android:hint="Brown..." android:textColorHint="@color/dark_dim" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginLeft="4dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Skin" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputSkin"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="13sp"
+                            android:paddingLeft="10dp" android:hint="Fair..." android:textColorHint="@color/dark_dim" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Distinctive Marks / Scars / Tattoos" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputMarks"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="10dp"
+                    android:gravity="top" android:inputType="textMultiLine"
+                    android:hint="Any identifying marks..." android:textColorHint="@color/dark_dim"
+                    android:layout_marginBottom="10dp" />
+
+                <!-- Marital + Spouse -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginRight="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Marital Status" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputMarital"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                            android:paddingLeft="12dp" android:hint="Single" android:textColorHint="@color/dark_dim" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginLeft="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Spouse / Partner" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputSpouse"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+							android:hint="Name if applicable" android:textColorHint="@color/dark_dim"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                            android:paddingLeft="12dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+			<!-- ===== SECTION 3: CONTACT ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+				android:orientation="vertical" android:background="@drawable/bg_card"
+				android:padding="16dp" android:layout_marginBottom="10dp">
+
+				<RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:layout_marginBottom="14dp">
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:layout_centerVertical="true" android:text="Contact Information"
+						android:textColor="@color/dark_text" android:textSize="15sp" android:textStyle="bold" />
+					<TextView android:layout_width="26dp" android:layout_height="26dp"
+						android:layout_alignParentRight="true" android:layout_centerVertical="true"
+						android:text="3" android:textColor="@color/primary" android:textSize="12sp"
+						android:gravity="center" android:background="@drawable/bg_section_badge" />
+				</RelativeLayout>
+
+				<!-- Phone -->
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+					android:text="Phone Numbers" android:textColor="@color/dark_text"
+					android:textSize="13sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
+				<LinearLayout android:id="@+id/phoneContainer"
+					android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:orientation="vertical">
+					<!-- Fields added dynamically via Java -->
+				</LinearLayout>
+				<Button android:id="@+id/btnAddPhone"
+					android:layout_width="wrap_content" android:layout_height="36dp"
+					android:text="+ Add Phone" android:textColor="@color/primary" android:textSize="12sp"
+					android:background="@drawable/bg_btn_outline"
+					android:paddingLeft="14dp" android:paddingRight="14dp"
+					android:layout_marginTop="8dp" android:layout_marginBottom="14dp" />
+
+				<!-- Email -->
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+					android:text="Email Addresses" android:textColor="@color/dark_text"
+					android:textSize="13sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
+				<LinearLayout android:id="@+id/emailContainer"
+					android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:orientation="vertical">
+					<!-- Fields added dynamically via Java -->
+				</LinearLayout>
+				<Button android:id="@+id/btnAddEmail"
+					android:layout_width="wrap_content" android:layout_height="36dp"
+					android:text="+ Add Email" android:textColor="@color/primary" android:textSize="12sp"
+					android:background="@drawable/bg_btn_outline"
+					android:paddingLeft="14dp" android:paddingRight="14dp"
+					android:layout_marginTop="8dp" android:layout_marginBottom="14dp" />
+
+				<!-- Social -->
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+					android:text="Social Media Profiles" android:textColor="@color/dark_text"
+					android:textSize="13sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
+				<LinearLayout android:id="@+id/socialContainer"
+					android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:orientation="vertical">
+					<!-- Fields added dynamically via Java -->
+				</LinearLayout>
+				<Button android:id="@+id/btnAddSocial"
+					android:layout_width="wrap_content" android:layout_height="36dp"
+					android:text="+ Add Social" android:textColor="@color/primary" android:textSize="12sp"
+					android:background="@drawable/bg_btn_outline"
+					android:paddingLeft="14dp" android:paddingRight="14dp"
+					android:layout_marginTop="8dp" />
+			</LinearLayout>
+
+			<!-- ===== SECTION 4: ADDRESS & LOCATION ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:layout_marginBottom="14dp">
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:layout_centerVertical="true" android:text="Address &amp; Location"
+						android:textColor="@color/dark_text" android:textSize="15sp" android:textStyle="bold" />
+					<TextView android:layout_width="26dp" android:layout_height="26dp"
+						android:layout_alignParentRight="true" android:layout_centerVertical="true"
+						android:text="4" android:textColor="@color/primary" android:textSize="12sp"
+						android:gravity="center" android:background="@drawable/bg_section_badge" />
+				</RelativeLayout>
+
+                <!-- Country + City -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginRight="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Country" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputCountry"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                            android:paddingLeft="12dp" android:hint="Country" android:textColorHint="@color/dark_dim" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginLeft="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="City" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputCity"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                            android:paddingLeft="12dp" android:hint="City" android:textColorHint="@color/dark_dim" />
+                    </LinearLayout>
+                </LinearLayout>
+				
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Current Address" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputCurrentAddress"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingTop="10dp" android:gravity="top"
+					android:textColorHint="@color/dark_dim" android:hint="Current Address"
+                    android:inputType="textMultiLine" android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Permanent Address" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputPermanentAddress"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingTop="10dp" android:gravity="top"
+					android:textColorHint="@color/dark_dim" android:hint="Permanent Address"
+                    android:inputType="textMultiLine" android:layout_marginBottom="10dp" />
+
+                <!-- Street + Zip -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="2" android:orientation="vertical" android:layout_marginRight="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Street" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputStreet"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+							android:textColorHint="@color/dark_dim" android:hint="Street"
+                            android:paddingLeft="12dp" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginLeft="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Zip Code" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputZip"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+							android:textColorHint="@color/dark_dim" android:hint="Zip"
+                            android:paddingLeft="12dp" android:inputType="number" />
+                    </LinearLayout>
+                </LinearLayout>
+                
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Coordinates / Maps Link" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputCoords"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+					android:hint="23.8103, 90.4125 or Maps URL" android:textColorHint="@color/dark_dim"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Frequent Locations" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputFreqLocations"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+					android:hint="Frequent Locations" android:textColorHint="@color/dark_dim"
+                    android:paddingLeft="12dp" android:paddingTop="10dp" android:gravity="top"
+                    android:inputType="textMultiLine" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 5: FAMILY ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:layout_marginBottom="14dp">
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:layout_centerVertical="true" android:text="Family &amp; Relationships"
+						android:textColor="@color/dark_text" android:textSize="15sp" android:textStyle="bold" />
+					<TextView android:layout_width="26dp" android:layout_height="26dp"
+						android:layout_alignParentRight="true" android:layout_centerVertical="true"
+						android:text="5" android:textColor="@color/primary" android:textSize="12sp"
+						android:gravity="center" android:background="@drawable/bg_section_badge" />
+				</RelativeLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Family members data" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputFamilyData"
+                    android:layout_width="match_parent" android:layout_height="96dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingTop="10dp" android:gravity="top"
+                    android:hint="Name | Relationship | Phone (one per line)"
+                    android:textColorHint="@color/dark_dim" android:inputType="textMultiLine" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 6: EDUCATION ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:layout_marginBottom="14dp">
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:layout_centerVertical="true" android:text="Education"
+						android:textColor="@color/dark_text" android:textSize="15sp" android:textStyle="bold" />
+					<TextView android:layout_width="26dp" android:layout_height="26dp"
+						android:layout_alignParentRight="true" android:layout_centerVertical="true"
+						android:text="6" android:textColor="@color/primary" android:textSize="12sp"
+						android:gravity="center" android:background="@drawable/bg_section_badge" />
+				</RelativeLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Highest Education Level" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <Spinner android:id="@+id/spinnerEducation"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_spinner" android:paddingLeft="10dp"
+                    android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Institution Name" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputInstitution"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+					android:textColorHint="@color/dark_dim" android:hint="School / College / University"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp" />
+
+                <!-- Institution Type + Passing Year -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="2" android:orientation="vertical" android:layout_marginRight="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Institution Type" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <Spinner android:id="@+id/spinnerInstitutionType"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_spinner" android:paddingLeft="10dp" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginLeft="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Passing Year" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputPassingYear"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+							android:textColorHint="@color/dark_dim" android:hint="YYYY"
+                            android:paddingLeft="12dp" 
+							android:focusable="false"
+							android:focusableInTouchMode="false"
+							android:clickable="true"
+							android:cursorVisible="false"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Degree / Major" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputDegree"
+                    android:layout_width="match_parent" android:layout_height="48dp" android:hint="Degree / Field of Study" android:textColorHint="@color/dark_dim"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Result / GPA / Grade" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputResult"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+					android:hint="CGPA / Grade / Division" android:textColorHint="@color/dark_dim"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Certifications / Skills" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputCertifications"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+					android:hint="Certifications, technical skills" android:textColorHint="@color/dark_dim"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="10dp" android:gravity="top" android:inputType="textMultiLine"/>
+				
+            </LinearLayout>
+
+			<!-- ===== SECTION 7: EMPLOYMENT & BUSINESS ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:layout_marginBottom="14dp">
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:layout_centerVertical="true" android:text="Employment &amp; Business"
+						android:textColor="@color/dark_text" android:textSize="15sp" android:textStyle="bold" />
+					<TextView android:layout_width="26dp" android:layout_height="26dp"
+						android:layout_alignParentRight="true" android:layout_centerVertical="true"
+						android:text="7" android:textColor="@color/primary" android:textSize="12sp"
+						android:gravity="center" android:background="@drawable/bg_section_badge" />
+				</RelativeLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Employment Status" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <Spinner android:id="@+id/spinnerEmployment"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_spinner" android:paddingLeft="10dp"
+                    android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Current Company / Organization" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputCompany"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+					android:textColorHint="@color/dark_dim" android:hint="Company / Organization"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp" />
+
+                <!-- Job Title + Start Year -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="2" android:orientation="vertical" android:layout_marginRight="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Job Title / Profession" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputJobTitle"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+							android:textColorHint="@color/dark_dim" android:hint="Job title"
+                            android:paddingLeft="12dp" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginLeft="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Start Year" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputEmpStart"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                            android:paddingLeft="12dp" android:hint="YYYY" android:textColorHint="@color/dark_dim"
+                            android:focusable="false" android:focusableInTouchMode="false" android:clickable="true" cursorVisible="false"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Monthly Income (Approx.)" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputIncome"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp"
+					android:hint="Approximate income" android:textColorHint="@color/dark_dim"
+                    android:inputType="numberDecimal" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Employment History" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputEmpHistory"
+                    android:layout_width="match_parent" android:layout_height="80dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingTop="10dp" android:gravity="top"
+					android:textColorHint="@color/dark_dim" android:hint="Previous companies, job titles, duration"
+                    android:inputType="textMultiLine" android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Business Ownership / Partnerships" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputBusiness"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="10dp"
+                    android:gravity="top" android:inputType="textMultiLine"
+                    android:hint="Business names, role, ownership %" android:textColorHint="@color/dark_dim"
+                    android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Office / Work Address" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputOfficeAddress"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="10dp"
+                    android:gravity="top" android:inputType="textMultiLine"
+                    android:hint="Business or office address" android:textColorHint="@color/dark_dim" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 8: FINANCIAL ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:layout_marginBottom="14dp">
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:layout_centerVertical="true" android:text="Financial Information"
+						android:textColor="@color/dark_text" android:textSize="15sp" android:textStyle="bold" />
+					<TextView android:layout_width="26dp" android:layout_height="26dp"
+						android:layout_alignParentRight="true" android:layout_centerVertical="true"
+						android:text="8" android:textColor="@color/primary" android:textSize="12sp"
+						android:gravity="center" android:background="@drawable/bg_section_badge" />
+				</RelativeLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Bank Account Details" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputBank"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="10dp"
+                    android:gravity="top" android:inputType="textMultiLine"
+                    android:hint="Bank name, branch, account type" android:textColorHint="@color/dark_dim"
+                    android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Mobile Financial Services (bKash, Nagad...)" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputMfs"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="10dp"
+                    android:gravity="top" android:inputType="textMultiLine"
+                    android:hint="bKash, Nagad, Rocket (last 4 digits)" android:textColorHint="@color/dark_dim"
+                    android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Primary Source of Income" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputIncomeSource"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+					android:textColorHint="@color/dark_dim" android:hint="Business / Job / Remittance..."
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp" />
+
+                <!-- TIN + Financial Risk -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginRight="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="TIN Number" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputTin"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                            android:paddingLeft="12dp" android:hint="Tax ID / TIN" android:textColorHint="@color/dark_dim" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginLeft="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Financial Risk" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <Spinner android:id="@+id/spinnerFinancialRisk"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_spinner" android:paddingLeft="10dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Loan / Debt Information" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputLoan"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+					android:textColorHint="@color/dark_dim" android:hint="Bank loans, personal loans, outstanding debts"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp" android:paddingTop="10dp" android:gravity="top" android:inputType="textMultiLine"/>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Financial Notes" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputFinancialNotes"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+					android:textColorHint="@color/dark_dim" android:hint="Significant transactions or financial remarks"
+                    android:paddingLeft="12dp" android:paddingTop="10dp" android:gravity="top"
+                    android:inputType="textMultiLine" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 9: LEGAL & CRIMINAL ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:layout_marginBottom="14dp">
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:layout_centerVertical="true" android:text="Legal &amp; Criminal"
+						android:textColor="@color/dark_text" android:textSize="15sp" android:textStyle="bold" />
+					<TextView android:layout_width="26dp" android:layout_height="26dp"
+						android:layout_alignParentRight="true" android:layout_centerVertical="true"
+						android:text="9" android:textColor="@color/primary" android:textSize="12sp"
+						android:gravity="center" android:background="@drawable/bg_section_badge" />
+				</RelativeLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Legal Status" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <Spinner android:id="@+id/spinnerLegalStatus"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_spinner" android:paddingLeft="10dp"
+                    android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Criminal Record" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputCriminal"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingTop="10dp" android:gravity="top" android:textColorHint="@color/dark_dim" android:hint="Case number, year, status"
+                    android:inputType="textMultiLine" android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Court Cases / Warrants" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputCourt"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingTop="10dp" android:gravity="top" android:textColorHint="@color/dark_dim" android:hint="Case number, court name, status"
+                    android:inputType="textMultiLine" android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Immigration / Visa" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputImmigration"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp" android:paddingTop="10dp" android:gravity="top" android:inputType="textMultiLine"
+					android:textColorHint="@color/dark_dim" android:hint="Visa type, expiry, country" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Legal Notes" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputLegalNotes"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingTop="10dp" android:gravity="top" android:textColorHint="@color/dark_dim" android:hint="Other relevant legal remarks"
+                    android:inputType="textMultiLine" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 10: DIGITAL FOOTPRINT ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:layout_marginBottom="14dp">
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:layout_centerVertical="true" android:text="Digital Footprint"
+						android:textColor="@color/dark_text" android:textSize="15sp" android:textStyle="bold" />
+					<TextView android:layout_width="26dp" android:layout_height="26dp"
+						android:layout_alignParentRight="true" android:layout_centerVertical="true"
+						android:text="10" android:textColor="@color/primary" android:textSize="12sp"
+						android:gravity="center" android:background="@drawable/bg_section_badge" />
+				</RelativeLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Primary Social Media" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputPrimarySocial"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp"
+                    android:hint="Facebook / Instagram main profile URL" android:textColorHint="@color/dark_dim" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="All Social Profiles" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputAllSocial"
+                    android:layout_width="match_parent" android:layout_height="80dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingTop="10dp" android:gravity="top" android:textColorHint="@color/dark_dim" android:hint="Platform - URL (one per line)"
+                    android:inputType="textMultiLine" android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Usernames on Platforms" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputUsernames"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+					android:textColorHint="@color/dark_dim" android:hint="Platform - Username"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="10dp" android:gravity="top" android:inputType="textMultiLine"
+					android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Forum / Gaming Handles" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputForumHandles"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="10dp" android:gravity="top" android:inputType="textMultiLine"
+					android:textColorHint="@color/dark_dim" android:hint="Reddit / Discord / Gaming IDs" />
+            </LinearLayout>
+
+			<!-- ===== SECTION 11: ASSETS & PROPERTY ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:layout_marginBottom="14dp">
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:layout_centerVertical="true" android:text="Assets &amp; Property"
+						android:textColor="@color/dark_text" android:textSize="15sp" android:textStyle="bold" />
+					<TextView android:layout_width="26dp" android:layout_height="26dp"
+						android:layout_alignParentRight="true" android:layout_centerVertical="true"
+						android:text="11" android:textColor="@color/primary" android:textSize="12sp"
+						android:gravity="center" android:background="@drawable/bg_section_badge" />
+				</RelativeLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Vehicles Owned" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputVehicles"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp" android:paddingTop="10dp" android:gravity="top" android:inputType="textMultiLine"
+					android:textColorHint="@color/dark_dim" android:hint="Make - Model - Color - Plate"/>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Real Estate" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputRealEstate"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingTop="10dp" android:gravity="top" android:textColorHint="@color/dark_dim" android:hint="House / Land / Apartment details"
+                    android:inputType="textMultiLine" android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Insurance Policies" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputInsurance"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="10dp" android:gravity="top" android:inputType="textMultiLine"
+					android:textColorHint="@color/dark_dim" android:hint="Life / Vehicle / Property insurance"/>
+            </LinearLayout>
+
+			<!-- ===== SECTION 12: TECHNICAL & DEVICE ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:layout_marginBottom="14dp">
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:layout_centerVertical="true" android:text="Technical &amp; Device"
+						android:textColor="@color/dark_text" android:textSize="15sp" android:textStyle="bold" />
+					<TextView android:layout_width="26dp" android:layout_height="26dp"
+						android:layout_alignParentRight="true" android:layout_centerVertical="true"
+						android:text="12" android:textColor="@color/primary" android:textSize="12sp"
+						android:gravity="center" android:background="@drawable/bg_section_badge" />
+				</RelativeLayout>
+
+                <!-- Device + IP -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginRight="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Primary Device" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputDevice"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                            android:paddingLeft="12dp" android:hint="Android / iPhone" android:textColorHint="@color/dark_dim" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:layout_marginLeft="6dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="IP Address" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                        <EditText android:id="@+id/inputIp"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                            android:paddingLeft="12dp" android:hint="IPv4 / IPv6" android:textColorHint="@color/dark_dim" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Device Identifiers (IMEI / MAC)" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputDeviceIds"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_marginBottom="10dp" 
+					android:textColorHint="@color/dark_dim" android:hint="IMEI / MAC / Serial"/>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Call Logs / Communication Notes" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputCallLogs"
+                    android:layout_width="match_parent" android:layout_height="80dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingTop="10dp" android:gravity="top"
+                    android:inputType="textMultiLine" android:textColorHint="@color/dark_dim" android:hint="General communication notes"/>
+            </LinearLayout>
+
+			<!-- ===== SECTION 13: INTELLIGENCE & ANALYSIS ===== -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card"
+                android:padding="16dp" android:layout_marginBottom="10dp">
+
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:layout_marginBottom="14dp">
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:layout_centerVertical="true" android:text="Intelligence &amp; Analysis"
+						android:textColor="@color/dark_text" android:textSize="15sp" android:textStyle="bold" />
+					<TextView android:layout_width="26dp" android:layout_height="26dp"
+						android:layout_alignParentRight="true" android:layout_centerVertical="true"
+						android:text="13" android:textColor="@color/primary" android:textSize="12sp"
+						android:gravity="center" android:background="@drawable/bg_section_badge" />
+				</RelativeLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Timeline / Activity Log" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputTimeline"
+                    android:layout_width="match_parent" android:layout_height="80dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingTop="10dp" android:gravity="top" android:textColorHint="@color/dark_dim" android:hint="Date - Event description"
+                    android:inputType="textMultiLine" android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Behavioral Observations" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputBehavior"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingTop="10dp" android:gravity="top" android:textColorHint="@color/dark_dim" android:hint="Behavior patterns"
+                    android:inputType="textMultiLine" android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Known Associates" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputAssociates"
+                    android:layout_width="match_parent" android:layout_height="72dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingTop="10dp" android:gravity="top" android:textColorHint="@color/dark_dim" android:hint="Names or affiliations"
+                    android:inputType="textMultiLine" android:layout_marginBottom="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="General Notes / Observations" android:textColor="@color/dark_muted" android:textSize="11sp" android:layout_marginBottom="4dp" />
+                <EditText android:id="@+id/inputIntelNotes"
+                    android:layout_width="match_parent" android:layout_height="96dp"
+                    android:background="@drawable/bg_input" android:textColor="@color/dark_text" android:textSize="14sp"
+                    android:paddingLeft="12dp" android:paddingTop="10dp" android:gravity="top" android:textColorHint="@color/dark_dim" android:hint="Additional intelligence notes"
+                    android:inputType="textMultiLine" />
+            </LinearLayout>
+			
+			<!-- ===== SECTION 14: ATTACHED FILES ===== -->
+			<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+				android:orientation="vertical" android:background="@drawable/bg_card"
+				android:padding="16dp" android:layout_marginBottom="10dp">
+
+				<RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:layout_marginBottom="14dp">
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:layout_centerVertical="true" android:text="Attached Files"
+						android:textColor="@color/dark_text" android:textSize="15sp" android:textStyle="bold" />
+					<TextView android:layout_width="26dp" android:layout_height="26dp"
+						android:layout_alignParentRight="true" android:layout_centerVertical="true"
+						android:text="14" android:textColor="@color/primary" android:textSize="12sp"
+						android:gravity="center" android:background="@drawable/bg_section_badge" />
+				</RelativeLayout>
+
+				<!-- File boxes (horizontal scroll) -->
+				<HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:scrollbars="none" android:layout_marginBottom="12dp">
+					<LinearLayout android:id="@+id/attachedFilesContainer"
+						android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:orientation="horizontal"
+						android:visibility="gone" />
+				</HorizontalScrollView>
+
+				<!-- Empty state -->
+				<TextView android:id="@+id/txtNoFiles"
+					android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:text="No files attached to this entry"
+					android:textColor="@color/dark_dim" android:textSize="13sp"
+					android:gravity="center" android:paddingTop="8dp" android:paddingBottom="12dp" />
+
+				<!-- Add + Clear All buttons -->
+				<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:orientation="horizontal">
+
+					<Button android:id="@+id/btnAddFiles"
+						android:layout_width="0dp" android:layout_height="40dp"
+						android:layout_weight="1" android:layout_marginRight="8dp"
+						android:text="+ Add Files"
+						android:textColor="@color/primary" android:textSize="12sp"
+						android:background="@drawable/bg_btn_outline" />
+
+					<Button android:id="@+id/btnClearAllFiles"
+						android:layout_width="0dp" android:layout_height="40dp"
+						android:layout_weight="1"
+						android:text="Clear All"
+						android:textColor="@color/danger" android:textSize="12sp"
+						android:background="@drawable/bg_filter_danger"
+						android:visibility="gone" />
+
+				</LinearLayout>
+			</LinearLayout>
+
+            <!-- UPDATE + CANCEL BUTTONS -->
+			<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+				android:orientation="horizontal" android:layout_marginBottom="24dp">
+
+				<Button android:id="@+id/btnCancel"
+					android:layout_width="0dp" android:layout_height="52dp"
+					android:layout_weight="0.6" android:layout_marginRight="8dp"
+					android:text="Cancel"
+					android:textColor="@color/primary" android:textSize="14sp"
+					android:background="@drawable/bg_btn_outline"
+					android:focusable="false" />
+
+				<Button android:id="@+id/btnUpdate"
+					android:layout_width="0dp" android:layout_height="52dp"
+					android:layout_weight="1.5"
+					android:text="Update Entry"
+					android:textColor="@color/dark_bg" android:textSize="14sp" android:textStyle="bold"
+					android:background="@drawable/bg_btn_primary"
+					android:focusable="false" />
+
+			</LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
+	
+	

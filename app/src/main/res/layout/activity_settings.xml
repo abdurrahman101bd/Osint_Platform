@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dark_bg">
+
+    <LinearLayout
+        android:id="@+id/mainContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- HEADER -->
+        <LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:background="@color/dark_card"
+			android:orientation="vertical">
+			<View android:layout_width="match_parent" android:layout_height="24dp" />
+			<RelativeLayout
+				android:layout_width="match_parent" android:layout_height="56dp"
+				android:paddingLeft="16dp" android:paddingRight="16dp">
+				<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+					android:layout_centerVertical="true" android:orientation="horizontal"
+					android:gravity="center_vertical">
+					<ImageView android:layout_width="26dp" android:layout_height="26dp"
+						android:src="@mipmap/ic_launcher" android:scaleType="fitCenter" />
+					<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+						android:layout_marginStart="8dp" android:text="OSINT"
+						android:textColor="@color/dark_text" android:textSize="15sp"
+						android:textStyle="bold" android:fontFamily="monospace" />
+				</LinearLayout>
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+					android:layout_centerInParent="true" android:text="SETTINGS"
+					android:textColor="@color/dark_muted" android:textSize="11sp"
+					android:textStyle="bold" android:letterSpacing="0.2" />
+				<LinearLayout android:id="@+id/hamburgerBtn"
+					android:layout_width="40dp" android:layout_height="40dp"
+					android:layout_alignParentRight="true" android:layout_centerVertical="true"
+					android:orientation="vertical" android:gravity="center">
+					<View android:layout_width="20dp" android:layout_height="2dp" android:background="@color/dark_text" android:layout_marginBottom="5dp"/>
+					<View android:layout_width="20dp" android:layout_height="2dp" android:background="@color/dark_text" android:layout_marginBottom="5dp"/>
+					<View android:layout_width="20dp" android:layout_height="2dp" android:background="@color/dark_text"/>
+				</LinearLayout>
+			</RelativeLayout>
+		</LinearLayout>
+		
+
+        <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:padding="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:paddingBottom="32dp">
+
+				<!-- ══════════════════ ABOUT ══════════════════ -->
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+					android:text="ABOUT" android:textColor="@color/dark_muted"
+					android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.1"
+					android:fontFamily="monospace" android:layout_marginBottom="8dp" />
+
+				<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:orientation="vertical" android:background="@drawable/bg_card"
+					android:layout_marginBottom="16dp">
+
+					<!-- App info row -->
+					<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+						android:orientation="horizontal" android:padding="16dp"
+						android:gravity="center_vertical">
+						<ImageView android:layout_width="48dp" android:layout_height="48dp"
+							android:src="@mipmap/ic_launcher" android:layout_marginRight="14dp" />
+						<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+							android:layout_weight="1" android:orientation="vertical">
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="OSINT Platform"
+								android:textColor="@color/dark_text" android:textSize="15sp"
+								android:textStyle="bold" />
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Version 1.0.0 — First Release"
+								android:textColor="@color/dark_muted" android:textSize="12sp"
+								android:layout_marginTop="2dp" />
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="OSINT"
+								android:textColor="@color/dark_border" android:textSize="11sp"
+								android:layout_marginTop="2dp" android:fontFamily="monospace" />
+						</LinearLayout>
+						<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:text="AR"
+							android:textColor="@color/dark_dim" android:textSize="10sp"
+							android:fontFamily="monospace" />
+					</LinearLayout>
+
+					<View android:layout_width="match_parent" android:layout_height="1dp"
+						android:background="@color/dark_border2" android:layout_marginLeft="16dp" />
+
+					<!-- Total Entries -->
+					<RelativeLayout android:layout_width="match_parent" android:layout_height="56dp"
+						android:paddingLeft="16dp" android:paddingRight="16dp">
+						<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:layout_centerVertical="true" android:orientation="vertical">
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Total Entries"
+								android:textColor="@color/dark_text" android:textSize="14sp" />
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Records stored in app"
+								android:textColor="@color/dark_muted" android:textSize="11sp" />
+						</LinearLayout>
+						<TextView android:id="@+id/dbStatEntries"
+							android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:layout_alignParentRight="true" android:layout_centerVertical="true"
+							android:text="0" android:textColor="@color/primary"
+							android:textSize="14sp" android:textStyle="bold"
+							android:fontFamily="monospace" />
+					</RelativeLayout>
+				</LinearLayout>
+				
+                <!-- ══════════════════ SECURITY ══════════════════ -->
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="SECURITY" android:textColor="@color/dark_muted"
+                    android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.1"
+                    android:fontFamily="monospace"
+                    android:layout_marginBottom="8dp" android:layout_marginTop="4dp" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:background="@drawable/bg_card"
+                    android:layout_marginBottom="16dp">
+
+                    <!-- Require Login toggle -->
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="60dp"
+						android:paddingLeft="16dp" android:paddingRight="16dp">
+
+						<!-- left site icon + text -->
+						<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:layout_centerVertical="true"
+							android:orientation="horizontal" android:gravity="center_vertical">
+
+							<!-- Fingerprint icon -->
+							<ImageView android:layout_width="20dp" android:layout_height="20dp"
+								android:src="@drawable/ic_fingerprint"
+								android:layout_marginRight="10dp" />
+
+							<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:orientation="vertical">
+								<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+									android:text="Require Login"
+									android:textColor="@color/dark_text" android:textSize="14sp" />
+								<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+									android:text="Ask PIN on app start"
+									android:textColor="@color/dark_muted" android:textSize="11sp" />
+							</LinearLayout>
+						</LinearLayout>
+
+						<include layout="@layout/widget_toggle"
+							android:id="@+id/toggleLogin"
+							android:layout_width="44dp" android:layout_height="24dp"
+							android:layout_alignParentRight="true"
+							android:layout_centerVertical="true" />
+					</RelativeLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/dark_border2" android:layout_marginLeft="16dp" />
+
+                    <!-- Change PIN -->
+                    <RelativeLayout android:id="@+id/itemChangePin"
+                        android:layout_width="match_parent" android:layout_height="60dp"
+                        android:paddingLeft="16dp" android:paddingRight="16dp">
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_centerVertical="true" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Change PIN"
+                                android:textColor="@color/dark_text" android:textSize="14sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Update your 4-digit PIN"
+                                android:textColor="@color/dark_muted" android:textSize="11sp" />
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_alignParentRight="true" android:layout_centerVertical="true"
+                            android:text="›" android:textColor="@color/dark_muted" android:textSize="24sp" />
+                    </RelativeLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/dark_border2" android:layout_marginLeft="16dp" />
+
+                    <!-- Auto Lock spinner -->
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="60dp"
+                        android:paddingLeft="16dp" android:paddingRight="16dp">
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_centerVertical="true" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Auto Lock"
+                                android:textColor="@color/dark_text" android:textSize="14sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Lock app after inactivity"
+                                android:textColor="@color/dark_muted" android:textSize="11sp" />
+                        </LinearLayout>
+                        <Spinner android:id="@+id/spinnerAutoLock"
+                            android:layout_width="wrap_content" android:layout_height="36dp"
+                            android:layout_alignParentRight="true" android:layout_centerVertical="true"
+                            android:background="@drawable/bg_spinner_small"
+                            android:paddingLeft="10dp" android:paddingRight="10dp" />
+                    </RelativeLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/dark_border2" android:layout_marginLeft="16dp" />
+
+                    <!-- Screenshot Protection toggle -->
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="60dp"
+                        android:paddingLeft="16dp" android:paddingRight="16dp">
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_centerVertical="true" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Screenshot Protection"
+                                android:textColor="@color/dark_text" android:textSize="14sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Block screenshots in app"
+                                android:textColor="@color/dark_muted" android:textSize="11sp" />
+                        </LinearLayout>
+                        <include layout="@layout/widget_toggle"
+                            android:id="@+id/toggleScreenshot"
+                            android:layout_width="44dp" android:layout_height="24dp"
+                            android:layout_alignParentRight="true"
+                            android:layout_centerVertical="true" />
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+                <!-- ══════════════════ DATA MANAGEMENT ══════════════════ -->
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="DATA MANAGEMENT" android:textColor="@color/dark_muted"
+                    android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.1"
+                    android:fontFamily="monospace" android:layout_marginBottom="8dp" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:background="@drawable/bg_card"
+                    android:layout_marginBottom="16dp">
+
+                    <!-- Export -->
+                    <RelativeLayout android:id="@+id/itemExport"
+                        android:layout_width="match_parent" android:layout_height="60dp"
+                        android:paddingLeft="16dp" android:paddingRight="16dp">
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_centerVertical="true" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Export Data"
+                                android:textColor="@color/dark_text" android:textSize="14sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Download as JSON backup"
+                                android:textColor="@color/dark_muted" android:textSize="11sp" />
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_alignParentRight="true" android:layout_centerVertical="true"
+                            android:text="›" android:textColor="@color/dark_muted" android:textSize="24sp" />
+                    </RelativeLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/dark_border2" android:layout_marginLeft="16dp" />
+
+                    <!-- Import -->
+                    <RelativeLayout android:id="@+id/itemImport"
+                        android:layout_width="match_parent" android:layout_height="60dp"
+                        android:paddingLeft="16dp" android:paddingRight="16dp">
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_centerVertical="true" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Import Data"
+                                android:textColor="@color/dark_text" android:textSize="14sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Restore from JSON backup"
+                                android:textColor="@color/dark_muted" android:textSize="11sp" />
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_alignParentRight="true" android:layout_centerVertical="true"
+                            android:text="›" android:textColor="@color/dark_muted" android:textSize="24sp" />
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+				<!-- ══════════════════ NOTIFICATIONS ══════════════════ -->
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+					android:text="NOTIFICATIONS" android:textColor="@color/dark_muted"
+					android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.1"
+					android:fontFamily="monospace" android:layout_marginBottom="8dp" />
+
+				<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+					android:orientation="vertical" android:background="@drawable/bg_card"
+					android:layout_marginBottom="16dp">
+
+					<!-- Allow Notifications -->
+					<RelativeLayout android:layout_width="match_parent" android:layout_height="60dp"
+						android:paddingLeft="16dp" android:paddingRight="16dp">
+						<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:layout_centerVertical="true" android:orientation="vertical">
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Allow Notifications"
+								android:textColor="@color/dark_text" android:textSize="14sp" />
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Enable push notifications"
+								android:textColor="@color/dark_muted" android:textSize="11sp" />
+						</LinearLayout>
+						<include layout="@layout/widget_toggle"
+							android:id="@+id/toggleNotifAllow"
+							android:layout_width="44dp" android:layout_height="24dp"
+							android:layout_alignParentRight="true"
+							android:layout_centerVertical="true" />
+					</RelativeLayout>
+					
+					<View android:id="@+id/notifDivider1" android:layout_width="match_parent" android:layout_height="1dp"
+						android:background="@color/dark_border2" android:layout_marginLeft="16dp" />			
+					
+					<!-- Entry Alerts -->
+					<RelativeLayout android:id="@+id/notifRowEntry" android:layout_width="match_parent" android:layout_height="60dp"
+						android:paddingLeft="16dp" android:paddingRight="16dp">
+						<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:layout_centerVertical="true" android:orientation="vertical">
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Entry Alerts"
+								android:textColor="@color/dark_text" android:textSize="14sp" />
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Notify on new entry"
+								android:textColor="@color/dark_muted" android:textSize="11sp" />
+						</LinearLayout>
+						<include layout="@layout/widget_toggle"
+							android:id="@+id/toggleNotifEntry"
+							android:layout_width="44dp" android:layout_height="24dp"
+							android:layout_alignParentRight="true"
+							android:layout_centerVertical="true" />
+					</RelativeLayout>
+
+					<!-- Entry Alert filter chips — GONE by default -->
+					<LinearLayout android:id="@+id/entryAlertFilterRow"
+						android:layout_width="match_parent" android:layout_height="wrap_content"
+						android:paddingLeft="16dp" android:paddingRight="16dp"
+						android:paddingBottom="12dp" android:paddingTop="4dp"
+						android:orientation="horizontal"
+						android:gravity="center_vertical"
+						android:visibility="gone">
+
+						<TextView android:layout_width="0dp" android:layout_height="wrap_content"
+							android:layout_weight="1"
+							android:text="Alert for"
+							android:textColor="@color/dark_muted" android:textSize="12sp" />
+
+						<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:orientation="horizontal">
+
+							<TextView android:id="@+id/chipAlertAll"
+								android:layout_width="wrap_content" android:layout_height="30dp"
+								android:layout_marginLeft="4dp"
+								android:paddingLeft="10dp" android:paddingRight="10dp"
+								android:gravity="center" android:text="All"
+								android:textSize="11sp" android:textStyle="bold"
+								android:background="@drawable/bg_chip_active"
+								android:textColor="@color/primary" />
+
+							<TextView android:id="@+id/chipAlertHighRisk"
+								android:layout_width="wrap_content" android:layout_height="30dp"
+								android:layout_marginLeft="4dp"
+								android:paddingLeft="10dp" android:paddingRight="10dp"
+								android:gravity="center" android:text="High Risk"
+								android:textSize="11sp" android:textStyle="bold"
+								android:background="@drawable/bg_chip_inactive"
+								android:textColor="@color/dark_muted" />
+
+							<TextView android:id="@+id/chipAlertDraft"
+								android:layout_width="wrap_content" android:layout_height="30dp"
+								android:layout_marginLeft="4dp"
+								android:paddingLeft="10dp" android:paddingRight="10dp"
+								android:gravity="center" android:text="Draft"
+								android:textSize="11sp" android:textStyle="bold"
+								android:background="@drawable/bg_chip_inactive"
+								android:textColor="@color/dark_muted" />
+
+						</LinearLayout>
+					</LinearLayout>
+					
+					<View android:id="@+id/notifDivider2" android:layout_width="match_parent" android:layout_height="1dp"
+						android:background="@color/dark_border2" android:layout_marginLeft="16dp" />
+
+					<!-- Update Entry -->
+					<RelativeLayout android:id="@+id/notifRowUpdate"
+						android:layout_width="match_parent" android:layout_height="60dp"
+						android:paddingLeft="16dp" android:paddingRight="16dp">
+						<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:layout_centerVertical="true" android:orientation="vertical">
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Update Entry"
+								android:textColor="@color/dark_text" android:textSize="14sp" />
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Notify when an entry is updated"
+								android:textColor="@color/dark_muted" android:textSize="11sp" />
+						</LinearLayout>
+						<include layout="@layout/widget_toggle"
+							android:id="@+id/toggleNotifUpdate"
+							android:layout_width="44dp" android:layout_height="24dp"
+							android:layout_alignParentRight="true"
+							android:layout_centerVertical="true" />
+					</RelativeLayout>
+					
+
+					<View android:id="@+id/notifDivider3" android:layout_width="match_parent" android:layout_height="1dp"
+						android:background="@color/dark_border2" android:layout_marginLeft="16dp" />
+					
+					<!-- Download Media -->
+					<RelativeLayout android:id="@+id/notifRowDownload" android:layout_width="match_parent" android:layout_height="60dp"
+						android:paddingLeft="16dp" android:paddingRight="16dp">
+						<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:layout_centerVertical="true" android:orientation="vertical">
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Download Media"
+								android:textColor="@color/dark_text" android:textSize="14sp" />
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Notify when media is downloaded"
+								android:textColor="@color/dark_muted" android:textSize="11sp" />
+						</LinearLayout>
+						<include layout="@layout/widget_toggle"
+							android:id="@+id/toggleNotifDownload"
+							android:layout_width="44dp" android:layout_height="24dp"
+							android:layout_alignParentRight="true"
+							android:layout_centerVertical="true" />
+					</RelativeLayout>
+					
+					<View android:id="@+id/notifDivider4" android:layout_width="match_parent" android:layout_height="1dp"
+						android:background="@color/dark_border2" android:layout_marginLeft="16dp" />
+					
+					
+					<!-- Delete Entry -->
+					<RelativeLayout android:id="@+id/notifRowDelete" android:layout_width="match_parent" android:layout_height="60dp"
+						android:paddingLeft="16dp" android:paddingRight="16dp">
+						<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:layout_centerVertical="true" android:orientation="vertical">
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Delete Entry"
+								android:textColor="@color/dark_text" android:textSize="14sp" />
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Notify when an entry is deleted"
+								android:textColor="@color/dark_muted" android:textSize="11sp" />
+						</LinearLayout>
+						<include layout="@layout/widget_toggle"
+							android:id="@+id/toggleNotifDelete"
+							android:layout_width="44dp" android:layout_height="24dp"
+							android:layout_alignParentRight="true"
+							android:layout_centerVertical="true" />
+					</RelativeLayout>
+
+					<View android:id="@+id/notifDivider5" android:layout_width="match_parent" android:layout_height="1dp"
+						android:background="@color/dark_border2" android:layout_marginLeft="16dp" />
+
+					<!-- Clear All Data -->
+					<RelativeLayout android:id="@+id/notifRowClear" android:layout_width="match_parent" android:layout_height="60dp"
+						android:paddingLeft="16dp" android:paddingRight="16dp">
+						<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+							android:layout_centerVertical="true" android:orientation="vertical">
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Clear All Data"
+								android:textColor="@color/dark_text" android:textSize="14sp" />
+							<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+								android:text="Notify before data is cleared"
+								android:textColor="@color/dark_muted" android:textSize="11sp" />
+						</LinearLayout>
+						<include layout="@layout/widget_toggle"
+							android:id="@+id/toggleNotifClear"
+							android:layout_width="44dp" android:layout_height="24dp"
+							android:layout_alignParentRight="true"
+							android:layout_centerVertical="true" />
+					</RelativeLayout>
+
+				</LinearLayout>
+
+                <!-- ══════════════════ DANGER ZONE ══════════════════ -->
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="DANGER ZONE" android:textColor="@color/danger"
+                    android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.1"
+                    android:fontFamily="monospace" android:layout_marginBottom="8dp" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:background="@drawable/bg_card"
+                    android:layout_marginBottom="8dp">
+
+                    <!-- Clear All Data -->
+                    <RelativeLayout android:id="@+id/itemClearData"
+                        android:layout_width="match_parent" android:layout_height="60dp"
+                        android:paddingLeft="16dp" android:paddingRight="16dp">
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_centerVertical="true" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Clear All Data"
+                                android:textColor="@color/danger" android:textSize="14sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Delete all entries, drafts &amp; media"
+                                android:textColor="@color/dark_muted" android:textSize="11sp" />
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_alignParentRight="true" android:layout_centerVertical="true"
+                            android:text="›" android:textColor="@color/danger" android:textSize="24sp" />
+                    </RelativeLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/dark_border2" android:layout_marginLeft="16dp" />
+					
+					<!-- Reset Security -->
+					<RelativeLayout android:id="@+id/itemResetSecurity"
+                        android:layout_width="match_parent" android:layout_height="60dp"
+                        android:paddingLeft="16dp" android:paddingRight="16dp">
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_centerVertical="true" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Reset Security"
+                                android:textColor="@color/danger" android:textSize="14sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Reset PIN and security settings"
+                                android:textColor="@color/dark_muted" android:textSize="11sp" />
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_alignParentRight="true" android:layout_centerVertical="true"
+                            android:text="›" android:textColor="@color/danger" android:textSize="24sp" />
+                    </RelativeLayout>
+					
+                    <!-- Reset App -->
+                    <RelativeLayout android:id="@+id/itemResetApp"
+                        android:layout_width="match_parent" android:layout_height="60dp"
+                        android:paddingLeft="16dp" android:paddingRight="16dp">
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_centerVertical="true" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Reset App"
+                                android:textColor="@color/danger" android:textSize="14sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Factory reset — removes everything"
+                                android:textColor="@color/dark_muted" android:textSize="11sp" />
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_alignParentRight="true" android:layout_centerVertical="true"
+                            android:text="›" android:textColor="@color/danger" android:textSize="24sp" />
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+    <View android:id="@+id/sidebarOverlay"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#99000000" android:visibility="gone" />
+    <include layout="@layout/sidebar" android:id="@+id/sidebarPanel"
+        android:layout_width="260dp" android:layout_height="match_parent" />
+
+</FrameLayout>

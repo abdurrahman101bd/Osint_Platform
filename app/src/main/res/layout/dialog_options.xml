@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_card"
+    android:padding="20dp">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/dialogOptionsTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/dark_text"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Preview + Remove row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="10dp">
+
+        <!-- Preview button -->
+        <TextView
+            android:id="@+id/btnOptionPreview"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:layout_marginRight="8dp"
+            android:gravity="center"
+            android:text="Preview"
+            android:textColor="@color/primary"
+            android:textSize="13sp"
+            android:background="@drawable/bg_btn_outline"
+            android:visibility="gone" />
+		
+		<!-- Open With button -->
+		<TextView
+			android:id="@+id/btnOptionOpenWith"
+			android:layout_width="0dp"
+			android:layout_height="44dp"
+			android:layout_weight="1"
+			android:layout_marginRight="8dp"
+			android:gravity="center"
+			android:text="Open With"
+			android:textColor="@color/primary"
+			android:textSize="13sp"
+			android:background="@drawable/bg_btn_outline"
+			android:visibility="gone" />
+		
+		<!-- Download button -->
+		<TextView
+			android:id="@+id/btnOptionDownload"
+			android:layout_width="0dp"
+			android:layout_height="44dp"
+			android:layout_weight="1"
+			android:layout_marginRight="8dp"
+			android:gravity="center"
+			android:text="Download"
+			android:textColor="@color/success"
+			android:textSize="13sp"
+			android:background="@drawable/bg_filter_success"
+			android:visibility="gone" />
+
+        <!-- Remove button -->
+        <TextView
+            android:id="@+id/btnOptionRemove"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Remove"
+            android:textColor="@color/danger"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_filter_danger"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <!-- Cancel button -->
+    <TextView
+        android:id="@+id/btnOptionCancel"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:gravity="center"
+        android:text="Cancel"
+        android:textColor="@color/dark_muted"
+        android:textSize="13sp"
+        android:background="@drawable/bg_btn_outline" />
+
+</LinearLayout>
+

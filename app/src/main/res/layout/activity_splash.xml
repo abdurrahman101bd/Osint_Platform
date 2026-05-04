@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dark_bg">
+
+    <!-- Grid background overlay (subtle lines via layer-list bg) -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_splash_grid"
+        android:alpha="0.0"
+        android:id="@+id/splashGrid" />
+
+    <!-- Radial glow top center -->
+    <View
+        android:layout_width="320dp"
+        android:layout_height="320dp"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="-80dp"
+        android:background="@drawable/bg_splash_glow" />
+
+    <!-- CENTER CONTENT -->
+    <LinearLayout
+        android:id="@+id/centerContent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <!-- Logo ring wrapper -->
+        <FrameLayout
+            android:layout_width="112dp"
+            android:layout_height="112dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="28dp">
+
+            <!-- Outer pulse ring -->
+            <View
+                android:id="@+id/ringOuter"
+                android:layout_width="112dp"
+                android:layout_height="112dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_ring_outer"
+                android:alpha="0.0" />
+
+            <!-- Inner ring -->
+            <View
+                android:id="@+id/ringInner"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_ring_inner"
+                android:alpha="0.0" />
+
+            <!-- Logo box -->
+            <ImageView
+				android:id="@+id/logoBox"
+				android:layout_width="95dp"
+				android:layout_height="95dp"
+				android:layout_gravity="center"
+				android:src="@mipmap/ic_launcher"
+				android:scaleType="fitCenter" />
+
+        </FrameLayout>
+
+        <!-- App name -->
+        <TextView
+            android:id="@+id/appName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="OSINT"
+            android:textColor="@color/dark_text"
+            android:textSize="38sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08"
+            android:alpha="0.0"
+            android:translationY="12dp"
+            android:fontFamily="monospace" />
+
+        <!-- Sub title -->
+        <TextView
+            android:id="@+id/appSub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="PLATFORM"
+            android:textColor="@color/primary"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.35"
+            android:alpha="0.0"
+            android:translationY="12dp"
+            android:fontFamily="monospace" />
+
+        <!-- Divider line -->
+        <View
+            android:id="@+id/splashDivider"
+            android:layout_width="60dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/bg_splash_divider"
+            android:alpha="0.0" />
+
+        <!-- Tagline -->
+        <TextView
+            android:id="@+id/tagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_tagline"
+            android:textColor="@color/dark_muted"
+            android:textSize="12sp"
+            android:letterSpacing="0.05"
+            android:layout_marginBottom="48dp"
+            android:alpha="0.0"
+            android:translationY="12dp" />
+
+        <!-- Progress bar wrapper -->
+        <LinearLayout
+            android:id="@+id/loaderWrap"
+            android:layout_width="200dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:alpha="0.0">
+
+            <!-- Thin progress track -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="@drawable/bg_progress_track"
+                android:layout_marginBottom="10dp">
+
+                <View
+                    android:id="@+id/progressFill"
+                    android:layout_width="0dp"
+                    android:layout_height="2dp"
+                    android:background="@drawable/bg_progress_fill" />
+
+            </FrameLayout>
+
+            <!-- Loading text -->
+            <TextView
+                android:id="@+id/loadingText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="INITIALIZING..."
+                android:textColor="@color/dark_muted"
+                android:textSize="10sp"
+                android:letterSpacing="0.1"
+                android:fontFamily="monospace" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Version bottom -->
+    <TextView
+        android:id="@+id/versionText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="32dp"
+        android:text="@string/splash_version"
+        android:textColor="@color/dark_dim"
+        android:textSize="10sp"
+        android:fontFamily="monospace"
+        android:alpha="0.0" />
+
+</RelativeLayout>

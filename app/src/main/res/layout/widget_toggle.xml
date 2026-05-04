@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="44dp"
+    android:layout_height="24dp"
+    android:background="@drawable/bg_toggle_off"
+    android:tag="off">
+    <View
+        android:id="@+id/toggleThumb"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="4dp"
+        android:background="@drawable/bg_toggle_thumb" />
+</FrameLayout>
