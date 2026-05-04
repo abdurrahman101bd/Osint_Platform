@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/dark_bg</item>
+        <item name="android:statusBarColor">@color/dark_bg</item>
+        <item name="android:navigationBarColor">@color/dark_bg</item>
+        <item name="android:windowAnimationStyle">@null</item>
+		<item name="android:numberPickerStyle">@style/NumberPickerCustom</item>
+    </style>
+	<style name="NumberPickerCustom" parent="android:Widget.Material.NumberPicker">
+		<item name="android:textColor">@android:color/white</item>
+		<item name="android:textSize">18sp</item>
+		<item name="android:background">@color/dark_card</item>
+		<item name="android:selectionDividerHeight">2dp</item>
+		<item name="colorControlNormal">#38bdf8</item>
+	</style>
+</resources>
+
