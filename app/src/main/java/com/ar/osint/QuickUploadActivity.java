@@ -74,4 +74,4 @@ public class QuickUploadActivity extends Activity {
         super.onResume();
         if (pickerOpened) finish();
     }
-                      }
+}
